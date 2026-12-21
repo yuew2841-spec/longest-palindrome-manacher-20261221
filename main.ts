@@ -52,6 +52,9 @@ function longestPalindrome(buf: Buffer, start: number, end: number): number {
     }
   }
 
+  // The whole line is already an odd palindrome: nothing can beat it.
+  if (best === n) return best;
+
   // Even-length palindromes: d2[i] = radius around the gap before i,
   // so the palindrome spans [i - d2[i], i + d2[i]) and its length
   // is 2 * d2[i].
